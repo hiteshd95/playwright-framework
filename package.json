@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test:qa":"cross-env TEST_ENV=qa npx playwright test --headed"
+    "test:qa": "cross-env TEST_ENV=qa npx playwright test --headed"
   },
   "keywords": [],
   "author": "",
@@ -12,7 +12,8 @@
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "winston": "^3.19.0"
   },
   "dependencies": {
     "cross-env": "^10.1.0",
