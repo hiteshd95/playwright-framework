@@ -1,0 +1,8 @@
+[2026-12-14 00:17:27] [Worker-6] INFO: ▶ START: Add product to cart and validate product details in cart page (C:\Users\Hemani\VSCodeProjects\Playwright\playwright_framework\src\tests\loginTest.spec.ts)
+[2026-12-14 00:17:27] [Worker-6] INFO: O[2026-12-14 00:17:27] [Wo[2026-12-14 00:17:28] [Worker-6] INFO: Naviga[2026-12-14 00:17:28] [Wo[2026-12-14 00:17:28] [Worker-6][2026-12-14 00:17:28] [Wo[2026-12-14 00:17:28] [Worker-6][2026-12-14 00:17:28] [Worker-5] INFO: User logged in successfully
+[2026-12-14 00:17:28] [Worker-5] INFO: ✔ PASSED: Validate user navigates to cart page (1545ms)
+age
+[2026-12-14 00:17:28] [Worker-6] INFO: Price of Test.allTheThings() T-Shirt (Red) (,15.99) fetched
+[2026-12-14 00:17:28] [Worker-6] INFO: Test.allTheThings() T-Shirt (Red) added to cart
+[2026-12-14 00:17:28] [Worker-6] INFO: Test.allTheThings() T-Shirt (Red) successfully added to cart
+[2026-12-14 00:17:28] [Worker-6] INFO: ✔ PASSED: Add product to cart and validate product details in cart page (1656ms)

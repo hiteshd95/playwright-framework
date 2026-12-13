@@ -1,5 +1,6 @@
 import {Locator, Page, expect} from '@playwright/test'
 import {Logger} from 'winston'
+import CartPage from './CartPage';
 
 export default class HomePage{
     private readonly page:Page;
@@ -8,6 +9,7 @@ export default class HomePage{
     prodName:string = "";
     private readonly log:Logger;
     private readonly cartCount:Locator;
+    private readonly cartBtn:Locator;
 
 
     constructor(page:Page, log:Logger){
@@ -16,6 +18,7 @@ export default class HomePage{
         this.productsTitle = page.locator(".page-title");
         this.skuTile = page.locator(".inventory-item");
         this.cartCount = page.locator(".cart-badge");
+        this.cartBtn = page.locator(".cart-btn");
     };
 
     async getProductTitleText():Promise<string>{
@@ -41,9 +44,17 @@ export default class HomePage{
     };
 
     async getProdPrice(prodName:string):Promise<string>{
-        const prodCard = this.skuTile.filter({hasText:this.prodName});
+        const prodCard = this.skuTile.filter({hasText:prodName});
         const prodPrice = (await prodCard.locator(".item-price").innerText()).split("$");
         this.log.info(`Price of ${prodName} (${prodPrice}) fetched`);
         return prodPrice[1];
+    };
+
+    async goToCartPage():Promise<CartPage>{
+        await this.cartBtn.click();
+
+        this.log.debug("User clicked on cart icon")
+        const cartPage = new CartPage(this.page, this.log);
+        return cartPage;
     };
 }

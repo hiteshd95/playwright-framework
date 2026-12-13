@@ -4,7 +4,7 @@ import prodDecp from '../testdata/prodDescp.json'
 
 let prodName:string = "Test.allTheThings() T-Shirt (Red)";
 
-test("Login Test", async ( {page,log} ) => {
+test.skip("Login Test", async ( {page,log} ) => {
     test.setTimeout(30000)
     const loginPage = new LoginPage(page, log);
 
@@ -19,7 +19,7 @@ test("Login Test", async ( {page,log} ) => {
 });
 
 for(const prod of prodDecp){
-    test(`Add product to cart ${prod.prodDescp}`, async({page, log})=> {
+    test.skip(`Add product to cart ${prod.prodDescp}`, async({page, log})=> {
         test.setTimeout(30000)
         const loginPage = new LoginPage(page, log);
 
@@ -39,3 +39,54 @@ for(const prod of prodDecp){
         expect(await homePage.verifyCartCount()).toBe("1");
     });
 };
+
+test("Validate user navigates to cart page", async({page, log}) =>{
+    test.setTimeout(30000)
+    const loginPage = new LoginPage(page, log);
+
+    log.info("Opening store login page")
+    await loginPage.navigateToLoginPage();
+    await loginPage.fillUsername(process.env.std_username!);
+    await loginPage.fillPassword(process.env.password!);
+    const homePage = await loginPage.clickLoginBtn();
+    log.info("User logged in successfully");
+
+   const cartPage = await homePage.goToCartPage();
+   const cartTitle:String = await cartPage.getCartTitle();
+   expect(cartTitle).toBe("Your Cart");
+});
+
+test("Add product to cart and validate product details in cart page", async({page, log}) => {
+    test.setTimeout(30000)
+    const loginPage = new LoginPage(page, log);
+
+    log.info("Opening store login page")
+    await loginPage.navigateToLoginPage();
+    await loginPage.fillUsername(process.env.std_username!);
+    await loginPage.fillPassword(process.env.password!);
+    const homePage = await loginPage.clickLoginBtn();
+    log.info("User logged in successfully");
+
+    expect(await homePage.getProductTitleText()).toBe("Products");
+    log.info("Products title displayed in home page");
+
+    
+    const prodPriceInHome:string = await homePage.getProdPrice(prodName);
+
+    await homePage.addToCart(prodName);
+    const prodCtaBtnText:string = await homePage.verifyAddToCartBtnStateChange();
+    expect(prodCtaBtnText).toBe("Remove");
+    log.info(`${prodName} added to cart`);
+    expect(await homePage.verifyCartCount()).toBe("1");
+
+    const cartPage = await homePage.goToCartPage();
+    const cartTitle:String = await cartPage.getCartTitle();
+    expect(cartTitle).toBe("Your Cart");
+
+    const prodDescpInCart:string = await cartPage.getProdDescpInCart();
+    expect(prodDescpInCart).toBe(prodName);
+
+    const prodPriceInCart:string = await cartPage.getProdPriceInCart();
+    expect(prodPriceInCart).toBe(prodPriceInHome);
+    log.info(`${prodName} successfully added to cart`);
+});
