@@ -38,5 +38,12 @@ export default class HomePage{
     async verifyCartCount():Promise<string>{
         const noOfItemsInCart:string = await this.cartCount.innerText();
         return noOfItemsInCart;
-    }
+    };
+
+    async getProdPrice(prodName:string):Promise<string>{
+        const prodCard = this.skuTile.filter({hasText:this.prodName});
+        const prodPrice = (await prodCard.locator(".item-price").innerText()).split("$");
+        this.log.info(`Price of ${prodName} (${prodPrice}) fetched`);
+        return prodPrice[1];
+    };
 }
