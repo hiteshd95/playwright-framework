@@ -36,7 +36,7 @@ export default class LoginPage{
         await this.loginBtn.click()
         this.log.debug("Clicked login button")
 
-        const homePage = new HomePage(this.page);
+        const homePage = new HomePage(this.page, this.log);
         return homePage;
     };
 }
