@@ -6,8 +6,8 @@ test("Login Test", async ( {page} ) => {
     const loginPage = new LoginPage(page);
 
     await loginPage.navigateToLoginPage();
-    await loginPage.fillUsername("standard_user");
-    await loginPage.fillPassword("tta_secret");
+    await loginPage.fillUsername(process.env.std_username!);
+    await loginPage.fillPassword(process.env.password!);
     const homePage = await loginPage.clickLoginBtn();
     expect(await homePage.getProductTitleText()).toBe("Products");
 });
