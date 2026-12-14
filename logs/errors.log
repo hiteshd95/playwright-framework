@@ -37,3 +37,7 @@ Call log:
 Call log:
 [2m  - waiting for locator('.inventory-item').locator('.item-price')[22m
 
+[2026-12-14 00:39:44] [Worker-2] ERROR: ✖ FAILED: Place order — [31mTest timeout of 30000ms exceeded.[39m
+[2026-12-14 00:42:41] [Worker-2] ERROR: ✖ FAILED: Place order — [31mTest timeout of 30000ms exceeded.[39m
+[2026-12-14 00:45:21] [Worker-2] ERROR: ✖ FAILED: Place order — [31mTest timeout of 30000ms exceeded.[39m
+[2026-12-14 00:47:27] [Worker-2] ERROR: ✖ FAILED: Place order — [31mTest timeout of 30000ms exceeded.[39m

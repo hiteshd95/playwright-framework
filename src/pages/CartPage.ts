@@ -16,7 +16,7 @@ export default class CartPage{
         this.cartTitle = page.locator(".page-title");
         this.prodDescp = page.locator(".cart-name");
         this.prodPrice = page.locator(".cart-price");
-        this.checkoutBtn = page.getByRole("button", {name:"Checkout"});
+        this.checkoutBtn = page.locator(".btn-primary");
 
     };
 
