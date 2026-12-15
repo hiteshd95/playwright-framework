@@ -47,3 +47,27 @@ Call log:
 [2026-12-14 23:22:54] [Worker-0] ERROR: ✖ FAILED: Add product to cart and validate product details in cart page — [31mTest timeout of 30000ms exceeded.[39m
 [2026-12-14 23:23:23] [Worker-1] ERROR: ✖ FAILED: Place order — [31mTest timeout of 30000ms exceeded.[39m
 [2026-12-14 23:23:25] [Worker-0] ERROR: ✖ FAILED: Add product to cart and validate product details in cart page — [31mTest timeout of 30000ms exceeded.[39m
+[2026-12-15 23:56:07] [Worker-6] ERROR: ✖ FAILED: Add product to cart and validate product details in cart page — Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32m"5"[39m
+Received: [31m"15.99"[39m
+[2026-12-15 23:56:09] [Worker-0] ERROR: ✖ FAILED: Place order — Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32m"5"[39m
+Received: [31m"15.99"[39m
+[2026-12-15 23:56:11] [Worker-1] ERROR: ✖ FAILED: Add product to cart and validate product details in cart page — Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32m"5"[39m
+Received: [31m"15.99"[39m
+[2026-12-15 23:56:13] [Worker-0] ERROR: ✖ FAILED: Place order — Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32m"5"[39m
+Received: [31m"15.99"[39m
+[2026-12-15 23:56:15] [Worker-1] ERROR: ✖ FAILED: Add product to cart and validate product details in cart page — Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32m"5"[39m
+Received: [31m"15.99"[39m
+[2026-12-15 23:56:17] [Worker-0] ERROR: ✖ FAILED: Place order — Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+Expected: [32m"5"[39m
+Received: [31m"15.99"[39m

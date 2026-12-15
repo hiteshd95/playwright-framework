@@ -1,12 +1,11 @@
 import {test, expect} from '../fixtures/baseTest'
 import LoginPage from '../pages/LoginPage';
-import prodDecp from '../testdata/prodDescp.json'
-import {faker} from '@faker-js/faker';
-import { generateUserIdentity, GenerateUserIdentity } from '../utils/DataGeneratorUtil';
+import prodDecp from '../testdata/prodDescp.json';
+import { generateUserIdentity } from '../utils/DataGeneratorUtil';
 
-let prodName:string = "Test.allTheThings() T-Shirt (Red)";
+const prodName:string = "Test.allTheThings() T-Shirt (Red)";
 
-test.skip("Login Test", async ( {page,log} ) => {
+test("Login Test", async ( {page,log} ) => {
     test.setTimeout(30000)
     const loginPage = new LoginPage(page, log);
 
@@ -21,7 +20,7 @@ test.skip("Login Test", async ( {page,log} ) => {
 });
 
 for(const prod of prodDecp){
-    test.skip(`Add product to cart ${prod.prodDescp}`, async({page, log})=> {
+    test(`Add product to cart ${prod.prodDescp}`, async({page, log})=> {
         test.setTimeout(30000)
         const loginPage = new LoginPage(page, log);
 
@@ -54,7 +53,7 @@ test("Validate user navigates to cart page", async({page, log}) =>{
     log.info("User logged in successfully");
 
    const cartPage = await homePage.goToCartPage();
-   const cartTitle:String = await cartPage.getCartTitle();
+   const cartTitle:string = await cartPage.getCartTitle();
    expect(cartTitle).toBe("Your Cart");
 });
 
@@ -82,7 +81,7 @@ test("Add product to cart and validate product details in cart page", async({pag
     expect(await homePage.verifyCartCount()).toBe("1");
 
     const cartPage = await homePage.goToCartPage();
-    const cartTitle:String = await cartPage.getCartTitle();
+    const cartTitle:string = await cartPage.getCartTitle();
     expect(cartTitle).toBe("Your Cart");
 
     const prodDescpInCart:string = await cartPage.getProdDescpInCart();
@@ -118,7 +117,7 @@ test("Place order", async({page, log}) => {
     expect(await homePage.verifyCartCount()).toBe("1");
 
     const cartPage = await homePage.goToCartPage();
-    const cartTitle:String = await cartPage.getCartTitle();
+    const cartTitle:string = await cartPage.getCartTitle();
     expect(cartTitle).toBe("Your Cart");
 
     const prodDescpInCart:string = await cartPage.getProdDescpInCart();

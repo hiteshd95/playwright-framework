@@ -1,6 +1,6 @@
 import {Locator, Page} from '@playwright/test'
 import HomePage from './HomePage'
-import {Logger} from 'winston'
+import {Logger} from 'winston';
 
 export default class LoginPage{
     private readonly page:Page;
