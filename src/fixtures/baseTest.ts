@@ -8,7 +8,8 @@ type TestFixtures = {
 };
 
 export const test = base.extend<TestFixtures>({
-  log: async ({}, use, testInfo) => {
+  log: async ({ page }, use, testInfo) => {
+    void page;
     const log = createLogger(testInfo.parallelIndex);
 
     log.info(`▶ START: ${testInfo.title} (${testInfo.file.split('/').pop()})`);

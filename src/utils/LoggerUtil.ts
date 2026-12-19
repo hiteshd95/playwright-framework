@@ -2,7 +2,11 @@
 import winston from 'winston';
 import path from 'path';
 
-const logFormat = winston.format.printf(({ timestamp, level, message, workerIndex }) => {
+const logFormat = winston.format.printf((info) => {
+  const timestamp = typeof info.timestamp === 'string' ? info.timestamp : '';
+  const level = typeof info.level === 'string' ? info.level : '';
+  const message = typeof info.message === 'string' ? info.message : '';
+  const workerIndex = typeof info.workerIndex === 'number' ? info.workerIndex : undefined;
   const workerTag = workerIndex !== undefined ? `[Worker-${workerIndex}] ` : ''; //When Playwright runs tests in parallel, multiple workers run at the same time. If a workerIndex is passed, it prefixes [Worker-0], [Worker-1], etc., so we can tell which worker produced which log.
   return `[${timestamp}] ${workerTag}${level.toUpperCase()}: ${message}`; //Final output example: [2026-12-13 08:30:12] [Worker-0] INFO: Opening store homepage
 });

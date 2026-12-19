@@ -45,9 +45,9 @@ export default class HomePage{
 
     async getProdPrice(prodName:string):Promise<string>{
         const prodCard = this.skuTile.filter({hasText:prodName});
-        const prodPrice = (await prodCard.locator(".item-price").innerText()).split("$");
+        const prodPrice = (await prodCard.locator(".item-price").innerText()).replace('$', '');
         this.log.info(`Price of ${prodName} (${prodPrice}) fetched`);
-        return prodPrice[1];
+        return prodPrice;
     };
 
     async goToCartPage():Promise<CartPage>{

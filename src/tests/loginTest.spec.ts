@@ -1,35 +1,16 @@
-import {test, expect} from '../fixtures/baseTest'
-import LoginPage from '../pages/LoginPage';
+import {test, expect} from '../fixtures/loginFixture'
 import prodDecp from '../testdata/prodDescp.json';
 import { generateUserIdentity } from '../utils/DataGeneratorUtil';
 
 const prodName:string = "Test.allTheThings() T-Shirt (Red)";
 
-test("Login Test", async ( {page,log} ) => {
-    test.setTimeout(30000)
-    const loginPage = new LoginPage(page, log);
-
-    log.info("Opening store login page")
-    await loginPage.navigateToLoginPage();
-    await loginPage.fillUsername(process.env.std_username!);
-    await loginPage.fillPassword(process.env.password!);
-    const homePage = await loginPage.clickLoginBtn();
-    log.info("User logged in successfully")
+test("Login Test", async ( {homePage, log} ) => {
     expect(await homePage.getProductTitleText()).toBe("Products");
     log.info("Products title displayed in home page")
 });
 
 for(const prod of prodDecp){
-    test(`Add product to cart ${prod.prodDescp}`, async({page, log})=> {
-        test.setTimeout(30000)
-        const loginPage = new LoginPage(page, log);
-
-        log.info("Opening store login page")
-        await loginPage.navigateToLoginPage();
-        await loginPage.fillUsername(process.env.std_username!);
-        await loginPage.fillPassword(process.env.password!);
-        const homePage = await loginPage.clickLoginBtn();
-        log.info("User logged in successfully");
+    test(`Add product to cart ${prod.prodDescp}`, async({homePage, log})=> {
         expect(await homePage.getProductTitleText()).toBe("Products");
         log.info("Products title displayed in home page");
 
@@ -41,36 +22,16 @@ for(const prod of prodDecp){
     });
 };
 
-test("Validate user navigates to cart page", async({page, log}) =>{
-    test.setTimeout(30000)
-    const loginPage = new LoginPage(page, log);
-
-    log.info("Opening store login page")
-    await loginPage.navigateToLoginPage();
-    await loginPage.fillUsername(process.env.std_username!);
-    await loginPage.fillPassword(process.env.password!);
-    const homePage = await loginPage.clickLoginBtn();
-    log.info("User logged in successfully");
-
+test("Validate user navigates to cart page", async({homePage, log}) =>{
    const cartPage = await homePage.goToCartPage();
    const cartTitle:string = await cartPage.getCartTitle();
    expect(cartTitle).toBe("Your Cart");
+   log.info("Cart title is displayed")
 });
 
-test("Add product to cart and validate product details in cart page", async({page, log}) => {
-    test.setTimeout(30000)
-    const loginPage = new LoginPage(page, log);
-
-    log.info("Opening store login page")
-    await loginPage.navigateToLoginPage();
-    await loginPage.fillUsername(process.env.std_username!);
-    await loginPage.fillPassword(process.env.password!);
-    const homePage = await loginPage.clickLoginBtn();
-    log.info("User logged in successfully");
-
+test("Add product to cart and validate product details in cart page", async({homePage, log}) => {
     expect(await homePage.getProductTitleText()).toBe("Products");
     log.info("Products title displayed in home page");
-
 
     const prodPriceInHome:string = await homePage.getProdPrice(prodName);
 
@@ -92,21 +53,11 @@ test("Add product to cart and validate product details in cart page", async({pag
     log.info(`${prodName} successfully added to cart`);
 });
 
-test("Place order", async({page, log}) => {
-    test.setTimeout(30000);
+test("Place order", async({homePage, log}) => {
     const {firstName, lastName, zipcode} = generateUserIdentity();
-    const loginPage = new LoginPage(page, log);
-
-    log.info("Opening store login page")
-    await loginPage.navigateToLoginPage();
-    await loginPage.fillUsername(process.env.std_username!);
-    await loginPage.fillPassword(process.env.password!);
-    const homePage = await loginPage.clickLoginBtn();
-    log.info("User logged in successfully");
 
     expect(await homePage.getProductTitleText()).toBe("Products");
     log.info("Products title displayed in home page");
-
 
     const prodPriceInHome:string = await homePage.getProdPrice(prodName);
 

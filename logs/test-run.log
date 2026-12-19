@@ -1,14 +1,14 @@
-[2026-12-15 23:58:31] [Worker-0] INFO: ▶ START: Place order (C:\Users\Hemani\VSCodeProjects\Playwright\playwright_framework\src\tests\loginTest.spec.ts)
-[2026-12-15 23:58:31] [Worker-0] INFO: Opening store login page
-[2026-12-15 23:58:32] [Worker-0] INFO: Navigated to store login page
-[2026-12-15 23:58:32] [Worker-0] INFO: Entered username
-[2026-12-15 23:58:32] [Worker-0] INFO: Entered password
-[2026-12-15 23:58:32] [Worker-0] INFO: User logged in successfully
-[2026-12-15 23:58:32] [Worker-0] INFO: Products title displayed in home page
-[2026-12-15 23:58:32] [Worker-0] INFO: Price of Test.allTheThings() T-Shirt (Red) (,15.99) fetched
-[2026-12-15 23:58:32] [Worker-0] INFO: Test.allTheThings() T-Shirt (Red) added to cart
-[2026-12-15 23:58:32] [Worker-0] INFO: Test.allTheThings() T-Shirt (Red) successfully added to cart
-[2026-12-15 23:58:33] [Worker-0] INFO: User is in checkout Page
-[2026-12-15 23:58:33] [Worker-0] INFO: User has entered user details in checkout page
-[2026-12-15 23:58:34] [Worker-0] INFO: Order placed successfully with Name: Henri Klein & zipcode: 049532
-[2026-12-15 23:58:34] [Worker-0] INFO: ✔ PASSED: Place order (2671ms)
+[2026-12-19 12:40:12] [Worker-0] INFO: ▶ START: Place order (C:\Users\Hemani\VSCodeProjects\Playwright\playwright_framework\src\tests\loginTest.spec.ts)
+[2026-12-19 12:40:12] [Worker-0] INFO: Opening store login page
+[2026-12-19 12:40:13] [Worker-0] INFO: Navigated to store login page
+[2026-12-19 12:40:13] [Worker-0] INFO: Entered username
+[2026-12-19 12:40:13] [Worker-0] INFO: Entered password
+[2026-12-19 12:40:13] [Worker-0] INFO: User logged in successfully
+[2026-12-19 12:40:13] [Worker-0] INFO: Products title displayed in home page
+[2026-12-19 12:40:13] [Worker-0] INFO: Price of Test.allTheThings() T-Shirt (Red) (15.99) fetched
+[2026-12-19 12:40:13] [Worker-0] INFO: Test.allTheThings() T-Shirt (Red) added to cart
+[2026-12-19 12:40:13] [Worker-0] INFO: Test.allTheThings() T-Shirt (Red) successfully added to cart
+[2026-12-19 12:40:13] [Worker-0] INFO: User is in checkout Page
+[2026-12-19 12:40:13] [Worker-0] INFO: User has entered user details in checkout page
+[2026-12-19 12:40:13] [Worker-0] INFO: Order placed successfully with Name: Zola Lakin & zipcode: 031921
+[2026-12-19 12:40:13] [Worker-0] INFO: ✔ PASSED: Place order (1228ms)
